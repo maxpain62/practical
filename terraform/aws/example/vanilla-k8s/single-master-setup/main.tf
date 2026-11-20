@@ -14,7 +14,7 @@ data "aws_iam_policy_document" "vanila_k8s_controlplane" {
      condition {
        test = "StringEquals" 
        variable = "aws:RequestedRegion"
-       values = "ap-south-1"
+       values = ["ap-south-1"]
      }
   }
 }
