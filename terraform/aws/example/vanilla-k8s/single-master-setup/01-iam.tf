@@ -41,6 +41,11 @@ resource "aws_iam_role" "vanila_k8s_controlplane" {
   })
 }
 
+resource "aws_iam_instance_profile" "vanila_k8s_controlplane" {
+  name = aws_iam_role.vanila_k8s_controlplane.name
+  role = aws_iam_role.vanila_k8s_controlplane.name
+}
+
 resource "aws_iam_role_policy_attachment" "vanila_k8s_controlplane" {
   role       = aws_iam_role.vanila_k8s_controlplane.name
   policy_arn = aws_iam_policy.vanila_k8s_controlplane.arn
