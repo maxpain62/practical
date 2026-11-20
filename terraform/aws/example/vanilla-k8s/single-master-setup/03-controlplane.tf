@@ -18,8 +18,10 @@ resource "aws_instance" "controlplane" {
     source = "/home/ubuntu/.ssh/id_rsa"
   }
 
-  provisioner "local-exec" {
-    command ="chmod 600 /home/ubuntu/.ssh/id_rsa"
+  provisioner "remote-exec" {
+    inline = [ 
+      "chmod 600 /home/ubuntu/.ssh/id_rsa"
+     ]
   }
 
   root_block_device {
