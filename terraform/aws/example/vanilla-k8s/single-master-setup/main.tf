@@ -1,3 +1,51 @@
+data "aws_iam_policy_document" "vanila_k8s_controlplane" {
+  statement {
+    sid = "1"
+    actions = [ 
+      "ssm:PutParameter",
+      "ssm:DeleteParameter",
+      "ssm:DescribeParameters",
+      "ssm:GetParametersByPath",
+      "ssm:GetParameters",
+      "ssm:GetParameter",
+      "ssm:DeleteParameters"
+     ]
+     resources = [ "*" ]
+     condition {
+       test = "StringEquals" 
+       variable = "aws:RequestedRegion"
+       values = "ap-south-1"
+     }
+  }
+}
+
+resource "aws_iam_policy" "vanila_k8s_controlplane" {
+  name        = "vanila_k8s_controlplane"
+  description = "IAM policy for vanila k8s controlplane"
+  policy      = data.aws_iam_policy_document.vanila_k8s_controlplane.json
+}
+
+resource "aws_iam_role" "vanila_k8s_controlplane" {
+  name = "vanila_k8s_controlplane"
+  assume_role_policy = jsonencode({
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Effect" : "Allow",
+        "Principal" : {
+          "Service" : "ec2.amazonaws.com"
+        },
+        "Action" : "sts:AssumeRole"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "vanila_k8s_controlplane" {
+  role       = aws_iam_role.vanila_k8s_controlplane.name
+  policy_arn = aws_iam_policy.vanila_k8s_controlplane.arn
+}
+
 resource "aws_security_group" "kubernetes_sg" {
   description = "Kubernetes Security Group"
   name        = "kubernetes_sg"
@@ -41,7 +89,7 @@ resource "aws_instance" "controlplane" {
   key_name             = "dpp-key"
   ami                  = "ami-02d26659fd82cf299"
   user_data            = file("user_data.sh")
-  iam_instance_profile = "adminrole"
+  iam_instance_profile = aws_iam_role.vanila_k8s_controlplane.name
 
   connection {
     type = "ssh"
@@ -99,7 +147,7 @@ resource "aws_launch_template" "node_lt" {
   key_name             = "dpp-key"
   security_group_names = [ "launch-wizard-1" ]
   iam_instance_profile {
-    name = "adminrole"
+    name = aws_iam_role.vanila_k8s_controlplane.name
   }  
 
   instance_market_options {
