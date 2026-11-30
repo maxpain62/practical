@@ -30,6 +30,9 @@ module "eks" {
     }
   }
 
+  vpc_id     = "vpc-0d3a50be006d42f8e"
+  subnet_ids = ["subnet-0f35e939a90a45918", "subnet-0d5e6fbd8f73e83ae", "subnet-012c74198ecc303e8"]
+
   tags = {
     Environment = "dev"
     Terraform   = "true"
