@@ -21,7 +21,7 @@ resource "aws_launch_template" "eks_demo_launch_template" {
 resource "aws_eks_cluster" "demo_cluster" {
   name     = "demo-cluster"
   role_arn = aws_iam_role.eks_cluster_role.arn
-  version  = "1.34"
+  version  = "1.35"
 
   upgrade_policy {
     support_type = "STANDARD"
