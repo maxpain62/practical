@@ -30,7 +30,7 @@ resource "aws_instance" "simple_ec2" {
   }
 
   provisioner "local-exec" {
-    command = "ls -la"
+    command = "ssh -i dpp-key.pem -l ubuntu ${self.public_ip}"
   }
 
   tags = {
