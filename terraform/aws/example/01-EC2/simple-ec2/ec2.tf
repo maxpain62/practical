@@ -29,10 +29,6 @@ resource "aws_instance" "simple_ec2" {
     destination = "/home/ubuntu/.ssh/id_rsa"
   }
 
-  provisioner "local-exec" {
-    command = "ssh -i dpp-key.pem -l ubuntu ${self.public_ip}"
-  }
-
   tags = {
     Name = "simple_ec2"
     env  = "dev"
