@@ -121,11 +121,21 @@ resource "aws_eks_addon" "ebc_csi_addon" {
   addon_version            = data.aws_eks_addon_version.ebc_csi_addon_latest.version
 
   configuration_values = jsonencode({
-    tolerations = [{
-        key = "system"
-        operator = "Equal"
-        value = "true"
-        effect = "NoSchedule"
-    }]
+    controller = {
+        tolerations = [{
+          key      = "system"
+          operator = "Equal"
+          value    = "true"
+          effect   = "NoSchedule"
+        }]
+    }
+    node = {
+        tolerations = [{
+          key      = "system"
+          operator = "Equal"
+          value    = "true"
+          effect   = "NoSchedule"
+        }]
+    }
   })
 }
