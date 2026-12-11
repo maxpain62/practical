@@ -10,7 +10,7 @@ resource "aws_eks_addon" "addons" {
   count        = length(var.addon_list)
   cluster_name = aws_eks_cluster.demo_cluster.name
   addon_name   = element(var.addon_list, count.index)
-  depends_on   = [aws_eks_node_group.demo_nodegroup]
+  depends_on   = [aws_eks_node_group.system_nodegroup_1-36]
   addon_version = data.aws_eks_addon_version.latest[count.index].version
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
@@ -20,7 +20,7 @@ resource "aws_eks_addon" "addons" {
 resource "aws_iam_openid_connect_provider" "ebs_csi_oidcprovider" {
   url            = aws_eks_cluster.demo_cluster.identity[0].oidc[0].issuer
   client_id_list = ["sts.amazonaws.com"]
-  depends_on     = [aws_eks_node_group.demo_nodegroup]
+  depends_on     = [aws_eks_node_group.system_nodegroup_1-36]
   
 }
 
