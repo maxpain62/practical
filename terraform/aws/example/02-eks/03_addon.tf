@@ -73,6 +73,6 @@ resource "aws_eks_addon" "ebc_csi_addon" {
   cluster_name             = aws_eks_cluster.demo_cluster.name
   addon_name               = "aws-ebs-csi-driver"
   service_account_role_arn = aws_iam_role.AmazonEKS_EBS_CSI_DriverRole.arn
-  depends_on               = [aws_eks_node_group.demo_nodegroup, aws_iam_role_policy_attachment.AmazonEKS_EBS_CSI_DriverRole_policy_attachment]
+  depends_on               = [aws_eks_node_group.system_nodegroup_1-36, aws_iam_role_policy_attachment.AmazonEKS_EBS_CSI_DriverRole_policy_attachment]
   addon_version            = data.aws_eks_addon_version.ebc_csi_addon_latest.version
 }
