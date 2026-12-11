@@ -1,8 +1,17 @@
+data "aws_eks_addon_version" "latest" {
+  count        = length(var.addon_list)
+  addon_name         = element(var.addon_list, count.index)
+  kubernetes_version = aws_eks_cluster.example.version
+  most_recent        = true
+}
+
+
 resource "aws_eks_addon" "addons" {
   count        = length(var.addon_list)
   cluster_name = aws_eks_cluster.demo_cluster.name
   addon_name   = element(var.addon_list, count.index)
   depends_on   = [aws_eks_node_group.demo_nodegroup]
+  addon_version = data.aws_eks_addon_version.latest.version
 }
 
 
