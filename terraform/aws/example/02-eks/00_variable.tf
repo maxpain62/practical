@@ -1,10 +1,10 @@
 variable "cluster_version" {
-  type = string
+  type    = string
   default = "1.35"
 }
 
 variable "nodegroup_version" {
-  type = string
+  type    = string
   default = "1.35"
 }
 

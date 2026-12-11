@@ -23,7 +23,7 @@ resource "aws_iam_role_policy_attachment" "cluster_role_policy_attachment" {
   count      = length(var.cluster_policy_arn)
   role       = aws_iam_role.eks_cluster_role.name
   policy_arn = element(var.cluster_policy_arn, count.index)
-  depends_on = [ aws_iam_role.eks_cluster_role ]
+  depends_on = [aws_iam_role.eks_cluster_role]
 }
 
 
@@ -48,14 +48,14 @@ resource "aws_iam_role_policy_attachment" "eks_nodegroup_role_policy_attachment"
   count      = length(var.nodegroup_policy_arn)
   role       = aws_iam_role.eks_nodegroup_role.name
   policy_arn = element(var.nodegroup_policy_arn, count.index)
-  depends_on = [ aws_iam_role.eks_nodegroup_role ]
+  depends_on = [aws_iam_role.eks_nodegroup_role]
 }
 
 #Below reqource entries will give access to user with AmazonEKSClusterAdminPolicy to cluster
 resource "aws_eks_access_entry" "eks_access_entry" {
-  cluster_name      = aws_eks_cluster.demo_cluster.name
-  principal_arn     = "arn:aws:iam::134448505602:user/laptop"
-  type              = "STANDARD"
+  cluster_name  = aws_eks_cluster.demo_cluster.name
+  principal_arn = "arn:aws:iam::134448505602:user/laptop"
+  type          = "STANDARD"
 }
 
 resource "aws_eks_access_policy_association" "eks_access_policy_association" {
@@ -63,7 +63,7 @@ resource "aws_eks_access_policy_association" "eks_access_policy_association" {
   policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
   principal_arn = "arn:aws:iam::134448505602:user/laptop"
   access_scope {
-    type       = "cluster"
+    type = "cluster"
   }
-  depends_on = [ aws_eks_access_entry.eks_access_entry ]
+  depends_on = [aws_eks_access_entry.eks_access_entry]
 }

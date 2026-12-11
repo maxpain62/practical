@@ -1,7 +1,7 @@
 data "aws_eks_addon_version" "coredns" {
-    addon_name         = "coredns"
-    kubernetes_version = aws_eks_cluster.demo_cluster.version
-    most_recent        = true
+  addon_name         = "coredns"
+  kubernetes_version = aws_eks_cluster.demo_cluster.version
+  most_recent        = true
 }
 
 resource "aws_eks_addon" "coredns" {
@@ -10,32 +10,23 @@ resource "aws_eks_addon" "coredns" {
   addon_version               = data.aws_eks_addon_version.coredns.version
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
+  depends_on                  = [aws_eks_node_group.system_nodegroup_1-36]
 
   configuration_values = jsonencode({
     corefile = file("${path.module}/Corefile")
-    resources = {
-      limits = {
-        cpu    = "100m"
-        memory = "150Mi"
-      }
-      requests = {
-        cpu    = "100m"
-        memory = "150Mi"
-      }
-    }
     tolerations = [{
-        key = "system"
-        operator = "Equal"
-        value = "true"
-        effect = "NoSchedule"
+      key      = "system"
+      operator = "Equal"
+      value    = "true"
+      effect   = "NoSchedule"
     }]
   })
 }
 
 data "aws_eks_addon_version" "vpc-cni" {
-    addon_name         = "vpc-cni"
-    kubernetes_version = aws_eks_cluster.demo_cluster.version
-    most_recent        = true
+  addon_name         = "vpc-cni"
+  kubernetes_version = aws_eks_cluster.demo_cluster.version
+  most_recent        = true
 }
 
 resource "aws_eks_addon" "vpc-cni" {
@@ -44,12 +35,13 @@ resource "aws_eks_addon" "vpc-cni" {
   addon_version               = data.aws_eks_addon_version.vpc-cni.version
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
+  depends_on                  = [aws_eks_node_group.system_nodegroup_1-36]
 }
 
 data "aws_eks_addon_version" "kube-proxy" {
-    addon_name         = "kube-proxy"
-    kubernetes_version = aws_eks_cluster.demo_cluster.version
-    most_recent        = true
+  addon_name         = "kube-proxy"
+  kubernetes_version = aws_eks_cluster.demo_cluster.version
+  most_recent        = true
 }
 
 resource "aws_eks_addon" "kube-proxy" {
@@ -58,16 +50,17 @@ resource "aws_eks_addon" "kube-proxy" {
   addon_version               = data.aws_eks_addon_version.kube-proxy.version
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
+  depends_on                  = [aws_eks_node_group.system_nodegroup_1-36]
 }
 
+###########################
 resource "aws_iam_openid_connect_provider" "ebs_csi_oidcprovider" {
   url            = aws_eks_cluster.demo_cluster.identity[0].oidc[0].issuer
   client_id_list = ["sts.amazonaws.com"]
   depends_on     = [aws_eks_node_group.system_nodegroup_1-36]
-  
+
 }
 
-###########################
 #create assume role policy
 data "aws_iam_policy_document" "AmazonEKS_EBS_CSI_DriverRole_policy" {
   version = "2012-10-17"
@@ -122,20 +115,20 @@ resource "aws_eks_addon" "ebc_csi_addon" {
 
   configuration_values = jsonencode({
     controller = {
-        tolerations = [{
-          key      = "system"
-          operator = "Equal"
-          value    = "true"
-          effect   = "NoSchedule"
-        }]
+      tolerations = [{
+        key      = "system"
+        operator = "Equal"
+        value    = "true"
+        effect   = "NoSchedule"
+      }]
     }
     node = {
-        tolerations = [{
-          key      = "system"
-          operator = "Equal"
-          value    = "true"
-          effect   = "NoSchedule"
-        }]
+      tolerations = [{
+        key      = "system"
+        operator = "Equal"
+        value    = "true"
+        effect   = "NoSchedule"
+      }]
     }
   })
 }

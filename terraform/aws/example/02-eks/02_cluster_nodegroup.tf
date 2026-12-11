@@ -51,10 +51,10 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   cluster_name    = aws_eks_cluster.demo_cluster.name
   node_group_name = "system_nodegroup_1-36"
   node_role_arn   = aws_iam_role.eks_nodegroup_role.arn
-  version        = var.nodegroup_version
+  version         = var.nodegroup_version
   capacity_type   = "SPOT"
   subnet_ids      = var.subnet_id
-  
+
   launch_template {
     id      = aws_launch_template.system_nodegroup_1-36.id
     version = "$Default"
@@ -74,13 +74,13 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   }
 
   taint {
-    key = "system"
-    value = "true"
+    key    = "system"
+    value  = "true"
     effect = "NO_SCHEDULE"
   }
 
   tags = {
-    env = "dev"
+    env       = "dev"
     nodegroup = "system"
   }
 
@@ -91,5 +91,5 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
 }
 
 output "cluster_name" {
-  value = "aws eks update-kubeconfig --name ${aws_eks_cluster.demo_cluster.name} --region ap-south-1" 
+  value = "aws eks update-kubeconfig --name ${aws_eks_cluster.demo_cluster.name} --region ap-south-1"
 }
