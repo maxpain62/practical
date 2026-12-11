@@ -70,12 +70,18 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   }
 
   labels = {
-    speed = "fast"
+    system = "true"
+  }
+
+  taint {
+    key = "system"
+    value = "true"
+    effect = "NO_SCHEDULE"
   }
 
   tags = {
     env = "dev"
-    speed = "fast"
+    nodegroup = "system"
   }
 
   depends_on = [

@@ -1,4 +1,4 @@
-data "aws_eks_addon_version" "latest" {
+/*data "aws_eks_addon_version" "latest" {
   count        = length(var.addon_list)
   addon_name         = element(var.addon_list, count.index)
   kubernetes_version = aws_eks_cluster.demo_cluster.version
@@ -76,3 +76,4 @@ resource "aws_eks_addon" "ebc_csi_addon" {
   depends_on               = [aws_eks_node_group.system_nodegroup_1-36, aws_iam_role_policy_attachment.AmazonEKS_EBS_CSI_DriverRole_policy_attachment]
   addon_version            = data.aws_eks_addon_version.ebc_csi_addon_latest.version
 }
+*/
