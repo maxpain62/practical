@@ -13,7 +13,6 @@ resource "aws_eks_addon" "coredns" {
 
   configuration_values = jsonencode({
     corefile = file("${path.module}/Corefile")
-    replicaCount = 4
     resources = {
       limits = {
         cpu    = "100m"
