@@ -119,4 +119,13 @@ resource "aws_eks_addon" "ebc_csi_addon" {
   service_account_role_arn = aws_iam_role.AmazonEKS_EBS_CSI_DriverRole.arn
   depends_on               = [aws_eks_node_group.system_nodegroup_1-36, aws_iam_role_policy_attachment.AmazonEKS_EBS_CSI_DriverRole_policy_attachment]
   addon_version            = data.aws_eks_addon_version.ebc_csi_addon_latest.version
+
+  configuration_values = jsonencode({
+    tolerations = [{
+        key = "system"
+        operator = "Equal"
+        value = "true"
+        effect = "NoSchedule"
+    }]
+  })
 }
