@@ -1,7 +1,7 @@
 data "aws_eks_addon_version" "latest" {
   count        = length(var.addon_list)
   addon_name         = element(var.addon_list, count.index)
-  kubernetes_version = aws_eks_cluster.example.version
+  kubernetes_version = aws_eks_cluster.demo_cluster.version
   most_recent        = true
 }
 
