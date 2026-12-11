@@ -11,7 +11,7 @@ resource "aws_eks_addon" "addons" {
   cluster_name = aws_eks_cluster.demo_cluster.name
   addon_name   = element(var.addon_list, count.index)
   depends_on   = [aws_eks_node_group.demo_nodegroup]
-  addon_version = data.aws_eks_addon_version.latest.version
+  addon_version = data.aws_eks_addon_version.latest.version[count.index]
 }
 
 
