@@ -9,8 +9,10 @@ resource "aws_eks_addon" "coredns" {
   addon_name                  = "coredns"
   addon_version               = data.aws_eks_addon_version.coredns.version
   resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
 
   configuration_values = jsonencode({
+    corefile = file("${path.module}/Corefile")
     replicaCount = 4
     resources = {
       limits = {
@@ -42,10 +44,7 @@ resource "aws_eks_addon" "vpc-cni" {
   addon_name                  = "vpc-cni"
   addon_version               = data.aws_eks_addon_version.vpc-cni.version
   resolve_conflicts_on_create = "OVERWRITE"
-
-  configuration_values = jsonencode({
-    corefile = file("${path.module}/Corefile")
-  })
+  resolve_conflicts_on_update = "OVERWRITE"
 }
 
 data "aws_eks_addon_version" "kube-proxy" {
@@ -59,4 +58,5 @@ resource "aws_eks_addon" "kube-proxy" {
   addon_name                  = "kube-proxy"
   addon_version               = data.aws_eks_addon_version.kube-proxy.version
   resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
 }
