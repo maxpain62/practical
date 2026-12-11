@@ -1,3 +1,13 @@
+variable "cluster_version" {
+  type = string
+  default = "1.35"
+}
+
+variable "nodegroup_version" {
+  type = string
+  default = "1.35"
+}
+
 variable "cluster_policy_arn" {
   type = list(string)
   default = [
