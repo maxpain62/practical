@@ -20,7 +20,7 @@ resource "aws_launch_template" "system_nodegroup_1-36" {
 resource "aws_eks_cluster" "demo_cluster" {
   name     = "demo-cluster"
   role_arn = aws_iam_role.eks_cluster_role.arn
-  version  = "1.36"
+  version  = var.cluster_version
 
   upgrade_policy {
     support_type = "STANDARD"
@@ -51,7 +51,7 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   cluster_name    = aws_eks_cluster.demo_cluster.name
   node_group_name = "system_nodegroup_1-36"
   node_role_arn   = aws_iam_role.eks_nodegroup_role.arn
-  version        = "1.36"
+  version        = var.nodegroup_version
   capacity_type   = "SPOT"
   subnet_ids      = var.subnet_id
   
