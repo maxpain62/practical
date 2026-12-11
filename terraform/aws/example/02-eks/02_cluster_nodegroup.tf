@@ -90,6 +90,51 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   ]
 }
 
+
+
+resource "aws_eks_node_group" "tmp_system_nodegroup_1-36" {
+  cluster_name    = aws_eks_cluster.demo_cluster.name
+  node_group_name = "tmp_system_nodegroup_1-36"
+  node_role_arn   = aws_iam_role.eks_nodegroup_role.arn
+  version         = 1.36
+  capacity_type   = "SPOT"
+  subnet_ids      = var.subnet_id
+
+  launch_template {
+    id      = aws_launch_template.system_nodegroup_1-36.id
+    version = "$Default"
+  }
+
+  scaling_config {
+    desired_size = 2
+    max_size     = 3
+    min_size     = 2
+  }
+  update_config {
+    max_unavailable = 1
+  }
+
+  labels = {
+    system = "true"
+  }
+
+  taint {
+    key    = "system"
+    value  = "true"
+    effect = "NO_SCHEDULE"
+  }
+
+  tags = {
+    env       = "dev"
+    nodegroup = "system"
+  }
+
+  depends_on = [
+    aws_eks_cluster.demo_cluster,
+    aws_iam_role_policy_attachment.eks_nodegroup_role_policy_attachment
+  ]
+}
+
 output "cluster_name" {
   value = "aws eks update-kubeconfig --name ${aws_eks_cluster.demo_cluster.name} --region ap-south-1"
 }
