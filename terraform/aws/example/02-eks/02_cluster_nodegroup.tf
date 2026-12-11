@@ -1,5 +1,5 @@
 resource "aws_launch_template" "system_nodegroup_1-36" {
-  name          = "eks_demo_launch_template"
+  name          = "system_nodegroup_1-36"
   key_name      = "dpp-key"
   instance_type = "t3.medium"
   block_device_mappings {
