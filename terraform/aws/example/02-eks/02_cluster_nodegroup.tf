@@ -1,5 +1,5 @@
-resource "aws_launch_template" "system_nodegroup_1-36" {
-  name          = "system_nodegroup_1-36"
+resource "aws_launch_template" "nodegroup" {
+  name          = "nodegroup"
   key_name      = "dpp-key"
   instance_type = "t3.medium"
   block_device_mappings {
@@ -61,9 +61,9 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   }
 
   scaling_config {
-    desired_size = 2
-    max_size     = 3
-    min_size     = 2
+    desired_size = 1
+    max_size     = 1
+    min_size     = 1
   }
   update_config {
     max_unavailable = 1
@@ -82,6 +82,49 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   tags = {
     env       = "dev"
     nodegroup = "system"
+  }
+
+  depends_on = [
+    aws_eks_cluster.demo_cluster,
+    aws_iam_role_policy_attachment.eks_nodegroup_role_policy_attachment
+  ]
+}
+
+resource "aws_eks_node_group" "app_nodegroup_1-36" {
+  cluster_name    = aws_eks_cluster.demo_cluster.name
+  node_group_name = "app_nodegroup_1-36"
+  node_role_arn   = aws_iam_role.eks_nodegroup_role.arn
+  version         = var.nodegroup_version
+  capacity_type   = "SPOT"
+  subnet_ids      = var.subnet_id
+
+  launch_template {
+    id      = aws_launch_template.nodegroup.id
+    version = "$Default"
+  }
+
+  scaling_config {
+    desired_size = 1
+    max_size     = 1
+    min_size     = 1
+  }
+  update_config {
+    max_unavailable = 1
+  }
+
+  labels = {
+    nodegroup = "app"
+  }
+
+  taint {
+    key    = "app"
+    value  = "true"
+    effect = "NO_SCHEDULE"
+  }
+
+  tags = {
+    env       = "dev"
+    nodegroup = "app"
   }
 
   depends_on = [
