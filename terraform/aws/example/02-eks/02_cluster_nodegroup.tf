@@ -56,7 +56,7 @@ resource "aws_eks_node_group" "system_nodegroup_1-36" {
   subnet_ids      = var.subnet_id
 
   launch_template {
-    id      = aws_launch_template.system_nodegroup_1-36.id
+    id      = aws_launch_template.nodegroup.id
     version = "$Default"
   }
 
